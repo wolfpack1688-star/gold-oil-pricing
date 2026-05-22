@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold & Oil Pricing Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💰 Gold & Oil Pricing Dashboard</h1>
+            <p>Real-time commodity price tracking</p>
+        </header>
+
+        <div class="price-cards">
+            <div class="card gold-card">
+                <div class="card-icon">🥇</div>
+                <div class="card-content">
+                    <h2>Gold Price</h2>
+                    <p class="price" id="goldPrice">$2,045.50</p>
+                    <p class="unit">per troy ounce</p>
+                    <div class="change positive" id="goldChange">
+                        <span>↑</span> +$12.45 (0.61%)
+                    </div>
+                </div>
+            </div>
+
+            <div class="card oil-card">
+                <div class="card-icon">🛢️</div>
+                <div class="card-content">
+                    <h2>Crude Oil Price</h2>
+                    <p class="price" id="oilPrice">$78.45</p>
+                    <p class="unit">per barrel (WTI)</p>
+                    <div class="change negative" id="oilChange">
+                        <span>↓</span> -$2.15 (-2.67%)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-wrapper">
+                <h3>Gold Price - 30 Day Trend</h3>
+                <canvas id="goldChart"></canvas>
+            </div>
+
+            <div class="chart-wrapper">
+                <h3>Oil Price - 30 Day Trend</h3>
+                <canvas id="oilChart"></canvas>
+            </div>
+        </div>
+
+        <div class="combined-chart">
+            <h3>Gold vs Oil Performance (Indexed to 100)</h3>
+            <canvas id="comparisonChart"></canvas>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Gold - 52 Week High</h4>
+                <p>$2,135.80</p>
+            </div>
+            <div class="stat-card">
+                <h4>Gold - 52 Week Low</h4>
+                <p>$1,810.45</p>
+            </div>
+            <div class="stat-card">
+                <h4>Oil - 52 Week High</h4>
+                <p>$95.67</p>
+            </div>
+            <div class="stat-card">
+                <h4>Oil - 52 Week Low</h4>
+                <p>$65.23</p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Last updated: <span id="timestamp"></span></p>
+            <p>Data is for educational purposes only. Not financial advice.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
